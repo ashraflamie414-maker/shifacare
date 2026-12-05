@@ -1,0 +1,54 @@
+{
+  "name": "shifacare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shifacare online pharmacy: Express + MongoDB API (backend/) and React frontend (frontend/)",
+  "main": "backend/src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "migrate": "node backend/scripts/migrate.js",
+    "seed": "node backend/scripts/seed.js",
+    "dev:db": "node backend/scripts/dev-db.js",
+    "build": "npm --prefix frontend install --no-audit --no-fund && npm --prefix frontend run build",
+    "test": "jest --runInBand --forceExit",
+    "test:frontend": "npm --prefix frontend run test:unit",
+    "proof": "bash backend/scripts/run-proof.sh",
+    "matrix": "node backend/scripts/permission-matrix.mjs",
+    "test:coverage": "jest --runInBand --forceExit --coverage --collectCoverageFrom=backend/src/**/*.js --collectCoverageFrom=!backend/src/server.js --coverageReporters=text --coverageReporters=text-summary"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.5.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.0",
+    "multer": "^1.4.5-lts.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.16",
+    "xss": "^1.0.15",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^10.1.2",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ],
+    "globalSetup": "<rootDir>/tests/globalSetup.js",
+    "globalTeardown": "<rootDir>/tests/globalTeardown.js",
+    "testTimeout": 60000
+  }
+}

@@ -1,0 +1,69 @@
+
+> shifacare@1.0.0 test:coverage
+> jest --runInBand --forceExit --coverage --collectCoverageFrom=backend/src/**/*.js --collectCoverageFrom=!backend/src/server.js --coverageReporters=text --coverageReporters=text-summary
+
+PASS tests/permissions.test.js
+PASS tests/security.test.js
+PASS tests/external.test.js
+PASS tests/orders.test.js
+PASS tests/staff.test.js
+PASS tests/auth.test.js
+PASS tests/catalog.test.js
+PASS tests/system.test.js
+PASS tests/unit.test.js
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   94.02 |    82.37 |    91.3 |   97.79 |                   
+ src               |   91.76 |    76.11 |     100 |   93.15 |                   
+  app.js           |   92.59 |    83.33 |     100 |   93.75 | 29-31             
+  config.js        |   78.57 |       75 |     100 |   81.81 | 11-13             
+  db.js            |     100 |       80 |     100 |     100 | 12                
+ src/docs          |     100 |      100 |     100 |     100 |                   
+  openapi.js       |     100 |      100 |     100 |     100 |                   
+ src/middleware    |   89.76 |     80.2 |   89.47 |   95.78 |                   
+  auth.js          |   78.57 |    71.42 |      50 |   86.36 | 26-28             
+  error.js         |      84 |    73.07 |     100 |     100 | 11,17-19,21       
+  permissions.js   |   95.23 |    91.66 |     100 |     100 | 28                
+  sanitize.js      |    97.5 |    88.57 |     100 |     100 | 40,53-55          
+  validate.js      |    92.3 |    66.66 |     100 |    90.9 | 14                
+ src/models        |     100 |    72.72 |     100 |     100 |                   
+  index.js         |     100 |    72.72 |     100 |     100 | 11-76,210         
+ src/routes        |   93.99 |    81.84 |    91.2 |   98.31 |                   
+  addresses.js     |   89.28 |       50 |     100 |   91.66 | 29,34             
+  admin.js         |    92.3 |    79.66 |     100 |     100 | 32-33,73,108-112  
+  auth.js          |   98.24 |       96 |     100 |     100 | 56                
+  cart.js          |   96.29 |       85 |     100 |     100 | 37-46             
+  notifications.js |   85.71 |       75 |      75 |   84.21 | 20-21,26          
+  orders.js        |   95.23 |    66.66 |     100 |     100 | 41-42             
+  prescriptions.js |   93.85 |    87.67 |   83.33 |   97.77 | 79-80             
+  products.js      |    91.5 |    78.84 |   81.25 |   97.59 | 55,72             
+  staff.js         |   95.71 |    78.57 |    90.9 |     100 | 33,35,39,80,91-94 
+  system.js        |     100 |    85.29 |     100 |     100 | 17,40             
+ src/services      |   93.81 |    85.77 |   86.11 |   97.93 |                   
+  audit.js         |     100 |    85.71 |     100 |     100 | 4                 
+  cart.js          |     100 |      100 |     100 |     100 |                   
+  jobs.js          |   81.03 |    78.26 |      50 |   91.48 | 80-83             
+  notify.js        |     100 |    57.14 |     100 |     100 | 4,8               
+  orders.js        |   95.89 |    86.72 |   94.44 |   99.15 | 109               
+  payments.js      |   98.55 |    91.11 |   93.33 |     100 | 61,81-82          
+  storage.js       |   93.54 |    89.28 |   85.71 |   95.83 | 12                
+  tokens.js        |   91.42 |    73.33 |     100 |     100 | 31,36-47          
+ src/utils         |     100 |    85.71 |     100 |     100 |                   
+  helpers.js       |     100 |     90.9 |     100 |     100 | 19                
+  httpError.js     |     100 |    66.66 |     100 |     100 | 11                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 94.02% ( 1290/1372 )
+Branches     : 82.37% ( 645/783 )
+Functions    : 91.3% ( 210/230 )
+Lines        : 97.79% ( 1063/1087 )
+================================================================================
+
+Test Suites: 9 passed, 9 total
+Tests:       155 passed, 155 total
+Snapshots:   0 total
+Time:        11.678 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

@@ -1,0 +1,16 @@
+PASS tests/permissions.test.js
+PASS tests/security.test.js
+PASS tests/external.test.js
+PASS tests/orders.test.js
+PASS tests/staff.test.js
+PASS tests/catalog.test.js
+PASS tests/auth.test.js
+PASS tests/system.test.js
+PASS tests/unit.test.js
+
+Test Suites: 9 passed, 9 total
+Tests:       155 passed, 155 total
+Snapshots:   0 total
+Time:        10.993 s, estimated 11 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?

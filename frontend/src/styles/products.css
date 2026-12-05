@@ -1,0 +1,34 @@
+.page-products .products-toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.page-products .products-count {
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.page-products .favorites-btn.is-active {
+  background: var(--mint);
+  color: var(--primary);
+}
+
+.page-products .favorites-btn.is-active svg {
+  fill: var(--primary);
+}
+
+@media (max-width: 960px) {
+  .page-products .products-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-products .products-toolbar {
+    grid-template-columns: 1fr;
+  }
+}

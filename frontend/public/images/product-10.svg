@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9E6"/><stop offset="1" stop-color="#FFC9C2"/></linearGradient></defs>
+<rect width="1000" height="1000" fill="url(#bg)"/>
+<circle cx="830" cy="170" r="120" fill="#fff" opacity="0.35"/>
+<circle cx="150" cy="860" r="150" fill="#fff" opacity="0.25"/>
+<ellipse cx="500" cy="830" rx="230" ry="26" fill="#000" opacity="0.10"/>
+
+<rect x="380" y="150" width="190" height="90" rx="16" fill="#fff"/>
+<rect x="380" y="150" width="190" height="32" rx="12" fill="#F1D9D6"/>
+<rect x="415" y="238" width="120" height="50" fill="#E5484D"/>
+<path d="M300 330a60 60 0 0 1 60-60h230a60 60 0 0 1 60 60v400a40 40 0 0 1-40 40H340a40 40 0 0 1-40-40z" fill="#E5484D"/>
+<rect x="300" y="400" width="350" height="250" fill="#fff"/>
+<text x="475" y="470" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#C2282D" text-anchor="middle">Kids</text>
+<text x="475" y="525" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#C2282D" text-anchor="middle">Paracetamol</text>
+<text x="475" y="590" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" fill="#55655F" text-anchor="middle">SYRUP</text>
+<path d="M468.3333333333333 605.0h13.333333333333334v13.333333333333334h13.333333333333334v13.333333333333334h-13.333333333333334v13.333333333333334h-13.333333333333334v-13.333333333333334h-13.333333333333334v-13.333333333333334h13.333333333333334z" fill="#E5484D"/>
+<path d="M690 650h120l-14 120a14 14 0 0 1-14 12h-64a14 14 0 0 1-14-12z" fill="#F1D9D6" stroke="#E8A9A6" stroke-width="4"/>
+</svg>

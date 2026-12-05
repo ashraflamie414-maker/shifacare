@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F0FA"/><stop offset="1" stop-color="#C6DDF1"/></linearGradient></defs>
+<rect width="1000" height="1000" fill="url(#bg)"/>
+<circle cx="830" cy="170" r="120" fill="#fff" opacity="0.35"/>
+<circle cx="150" cy="860" r="150" fill="#fff" opacity="0.25"/>
+<ellipse cx="500" cy="830" rx="230" ry="26" fill="#000" opacity="0.10"/>
+
+<g transform="rotate(-38 500 500)">
+  <rect x="150" y="440" width="700" height="120" rx="60" fill="#fff" stroke="#A9C3DD" stroke-width="6"/>
+  <rect x="150" y="440" width="190" height="120" rx="60" fill="#2C8AC0"/>
+  <rect x="260" y="440" width="80" height="120" fill="#2C8AC0"/>
+  <rect x="370" y="468" width="260" height="64" rx="10" fill="#1E3330"/>
+  <text x="500" y="517" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#8DF0C8" text-anchor="middle">36.8 °C</text>
+  <circle cx="710" cy="500" r="26" fill="#DDE9F4" stroke="#A9C3DD" stroke-width="4"/>
+  <circle cx="710" cy="500" r="10" fill="#2C8AC0"/>
+</g>
+</svg>

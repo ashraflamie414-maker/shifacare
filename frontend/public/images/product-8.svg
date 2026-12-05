@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEE7FB"/><stop offset="1" stop-color="#D5C8F3"/></linearGradient></defs>
+<rect width="1000" height="1000" fill="url(#bg)"/>
+<circle cx="830" cy="170" r="120" fill="#fff" opacity="0.35"/>
+<circle cx="150" cy="860" r="150" fill="#fff" opacity="0.25"/>
+<ellipse cx="500" cy="830" rx="230" ry="26" fill="#000" opacity="0.10"/>
+
+<rect x="380" y="150" width="190" height="90" rx="16" fill="#fff"/>
+<rect x="380" y="150" width="190" height="32" rx="12" fill="#E6E0F4"/>
+<rect x="415" y="238" width="120" height="50" fill="#7A52C7"/>
+<path d="M300 330a60 60 0 0 1 60-60h230a60 60 0 0 1 60 60v400a40 40 0 0 1-40 40H340a40 40 0 0 1-40-40z" fill="#7A52C7"/>
+<rect x="300" y="400" width="350" height="250" fill="#fff"/>
+<text x="475" y="480" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="56" font-weight="700" fill="#5B3AA8" text-anchor="middle">Kids</text>
+<text x="475" y="535" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="46" font-weight="700" fill="#5B3AA8" text-anchor="middle">Multivitamin</text>
+<text x="475" y="610" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="26" font-weight="600" fill="#55655F" text-anchor="middle">SYRUP · 150 ml</text>
+<path d="M690 650h120l-14 120a14 14 0 0 1-14 12h-64a14 14 0 0 1-14-12z" fill="#E6E0F4" stroke="#B9A8E8" stroke-width="4"/>
+<path d="M698 700h104l-8 70a10 10 0 0 1-10 8h-68a10 10 0 0 1-10-8z" fill="#7A52C7" opacity="0.85"/>
+</svg>

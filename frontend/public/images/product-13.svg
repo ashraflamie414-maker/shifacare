@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4EEFB"/><stop offset="1" stop-color="#C2D8F3"/></linearGradient></defs>
+<rect width="1000" height="1000" fill="url(#bg)"/>
+<circle cx="830" cy="170" r="120" fill="#fff" opacity="0.35"/>
+<circle cx="150" cy="860" r="150" fill="#fff" opacity="0.25"/>
+<ellipse cx="500" cy="830" rx="230" ry="26" fill="#000" opacity="0.10"/>
+
+<rect x="360" y="160" width="70" height="170" rx="8" fill="#fff" stroke="#9DB8DA" stroke-width="4" transform="rotate(-12 395 330)"/><rect x="440" y="130" width="70" height="170" rx="8" fill="#fff" stroke="#9DB8DA" stroke-width="4" transform="rotate(0 475 330)"/><rect x="520" y="160" width="70" height="170" rx="8" fill="#fff" stroke="#9DB8DA" stroke-width="4" transform="rotate(12 555 330)"/>
+<rect x="270" y="320" width="460" height="440" rx="26" fill="#2C6FB7"/>
+<rect x="270" y="320" width="460" height="120" rx="26" fill="#1F5A9B"/>
+<rect x="270" y="400" width="460" height="40" fill="#1F5A9B"/>
+<text x="500" y="405" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="58" font-weight="700" fill="#fff" text-anchor="middle">Cold &amp; Flu</text>
+<path d="M481.6666666666667 535.0h36.666666666666664v36.666666666666664h36.666666666666664v36.666666666666664h-36.666666666666664v36.666666666666664h-36.666666666666664v-36.666666666666664h-36.666666666666664v-36.666666666666664h36.666666666666664z" fill="#fff"/>
+<text x="500" y="720" font-family="Poppins, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" fill="#DCEBFA" text-anchor="middle">10 SACHETS</text>
+</svg>
