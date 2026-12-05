@@ -13,7 +13,7 @@
     "migrate": "node backend/scripts/migrate.js",
     "seed": "node backend/scripts/seed.js",
     "dev:db": "node backend/scripts/dev-db.js",
-    "build": "npm --prefix frontend install --no-audit --no-fund && npm --prefix frontend run build",
+    "build": "npm --prefix frontend install --include=dev --no-audit --no-fund && npm --prefix frontend run build",
     "test": "jest --runInBand --forceExit",
     "test:frontend": "npm --prefix frontend run test:unit",
     "proof": "bash backend/scripts/run-proof.sh",
