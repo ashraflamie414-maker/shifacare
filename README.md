@@ -1,12 +1,14 @@
 # Shifacare
 
-[[https://github.com/ashraflamie414-maker/shifacare/actions/workflows/ci.yml/badge.svg]](https://github.com/ashraflamie414-maker/shifacare/actions/workflows/ci.yml)
-[https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white]
-[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black]
-[https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white]
-[https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white]
-[https://img.shields.io/badge/Deployed-Vercel-000000?logo=vercel&logoColor=white]
-[https://img.shields.io/badge/License-MIT-blue.svg]
+<p>
+  <a href="https://github.com/ashraflamie414-maker/shifacare/actions/workflows/ci.yml"><img src="https://github.com/ashraflamie414-maker/shifacare/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white" alt="Express 4" />
+  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas" />
+  <img src="https://img.shields.io/badge/Deployed-Vercel-000000?logo=vercel&logoColor=white" alt="Vercel" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
+</p>
 
 **Production-oriented full-stack online pharmacy platform** engineered with **React 19**, **Node.js + Express (`/api/v1`)**, and **MongoDB Atlas**, deployed on **Vercel**.
 
@@ -27,11 +29,11 @@ Customers browse medicines, upload prescriptions, place orders, and track delive
 
 | Storefront & Catalog | Pharmacist Prescription Review Queue |
 |---|---|
-| [docs/screenshots/01-home.png] | [docs/screenshots/11-pharmacist-review-queue.png] |
+| <img src="docs/screenshots/01-home.png" alt="Storefront Home" width="100%" /> | <img src="docs/screenshots/11-pharmacist-review-queue.png" alt="Pharmacist Review Queue" width="100%" /> |
 
 | Admin Analytics Dashboard | Interactive OpenAPI / Swagger Docs |
 |---|---|
-| [docs/screenshots/13-admin-dashboard-charts.png] | [docs/screenshots/20-swagger-docs.png] |
+| <img src="docs/screenshots/13-admin-dashboard-charts.png" alt="Admin Sales Dashboard" width="100%" /> | <img src="docs/screenshots/20-swagger-docs.png" alt="Swagger UI" width="100%" /> |
 
 > A full 20-screenshot walkthrough covering desktop, mobile (`375px`), tablet (`768px`), and every role workflow is available in [`docs/screenshots/`](docs/screenshots/).
 
@@ -156,7 +158,7 @@ Full test evidence is archived in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) a
 api/index.js          Vercel serverless entry point wrapping the Express app
 backend/src/          Express API (routes, models, services, middleware, OpenAPI spec)
 backend/scripts/      DB migration, seed, local MongoDB runner, permission & UI proof scripts
-frontend/             React 19 SPA (esbuild) + unit and Playwright E2E tests
+frontend/             React 19 SPA (esbuild) + unit and Playwright E2E test suites
 tests/                Jest + Supertest backend integration, security, and unit tests
 docs/                 Technical report, deployment runbook, screenshots, test outputs
 .github/workflows/    GitHub Actions CI pipeline
