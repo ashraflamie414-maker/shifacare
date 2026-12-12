@@ -1,106 +1,179 @@
 # Shifacare
 
-Online pharmacy: customers browse medicines, upload prescriptions, order and track deliveries. Pharmacists review prescriptions, staff manage stock and orders, admins manage accounts and see the sales dashboard and the audit log.
+[CI](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fashraflamie414-maker%2Fshifacare%2Factions%2Fworkflows%2Fci.yml)
 
-Full-stack capstone project: React 19 frontend, Node.js + Express REST API (`/api/v1`), MongoDB Atlas, deployed on Vercel.
 
-## Live links (fill in after deploying)
 
-| What | URL |
+
+
+
+
+**Production-oriented full-stack online pharmacy platform** engineered with **React 19**, **Node.js + Express (`/api/v1`)**, and **MongoDB Atlas**, deployed on **Vercel**.
+
+Customers browse medicines, upload prescriptions, place orders, and track deliveries. Pharmacists review prescriptions, store staff manage inventory and order fulfillment, and administrators oversee accounts, sales analytics, and an append-only audit log.
+
+[Live Demo](#live-demo) · [Screenshots](#screenshots) · [Architecture](#architecture) · [RBAC Matrix](#roles--permission-matrix) · [Security](#security-architecture) · [Testing & CI](#testing--ci) · [Running Locally](#running-locally) · [Team](#team)
+
+## Live Demo
+
+| Service | Endpoint |
 |---|---|
-| Live site (HTTPS) | `https://YOUR-APP.vercel.app` |
-| API base | `https://YOUR-APP.vercel.app/api/v1` |
-| Health check | `https://YOUR-APP.vercel.app/api/health` |
-| API docs (Swagger) | `https://YOUR-APP.vercel.app/api/v1/docs` |
-| Git repository | `https://github.com/YOUR-USER/shifacare` (instructor added as collaborator) |
+| Web Application | https://shifacare-psi.vercel.app |
+| REST API Base | https://shifacare-psi.vercel.app/api/v1 |
+| Health Check | https://shifacare-psi.vercel.app/api/health |
+| Interactive API Docs (Swagger UI) | https://shifacare-psi.vercel.app/api/v1/docs |
 
-## Test accounts (created by `npm run seed`)
+## Screenshots
 
-| Role | Email | Password | What it can do |
-|---|---|---|---|
-| admin | `admin@curacare.test` | `Admin@12345` | accounts and roles, dashboard with sales, orders, products, reports, audit log. No prescription review |
-| admin (override on) | `override.admin@curacare.test` | `Override@12345` | the same, plus the optional `prescriptions:override` permission (reason required every time, audited) |
-| pharmacist | `pharmacist@curacare.test` | `Pharma@12345` | prescription review only |
-| staff | `staff@curacare.test` | `Staff@12345` | products, stock and order processing. No prescriptions, no accounts |
-| customer | `user@curacare.test` | `User@12345` | shop, cart, orders, own prescriptions |
+| Storefront & Catalog | Pharmacist Prescription Review Queue |
+|---|---|
+|  |  |
 
-### Roles and permissions
+| Admin Analytics Dashboard | Interactive OpenAPI / Swagger Docs |
+|---|---|
+|  |  |
 
-The four roles are `customer`, `staff`, `pharmacist`, `admin`, with the same names in the database, API, frontend, tests and docs.
+> A full 20-screenshot walkthrough covering desktop, mobile (`375px`), tablet (`768px`), and every role workflow is available in [docs/screenshots/](https://www.google.com/search?q=docs%2Fscreenshots%2F).
 
-| Capability | customer | staff | pharmacist | admin | admin + override |
-|---|:-:|:-:|:-:|:-:|:-:|
-| Shop: cart, addresses, orders, upload and see own prescriptions, cancel own order | yes | no | no | no | no |
-| See and change another customer's data | no | no | no | no | no |
-| Add, edit, hide products, set stock (audited) | no | yes | no | yes | yes |
-| See orders to process them (no customer email for staff) | no | yes | no | yes | yes |
-| Move an order to the next allowed step (audited) | no | yes | no | yes, with a reason | yes, with a reason |
-| Dashboard | no | operational numbers only | no | full, with sales | full, with sales |
-| Review prescriptions: queue, open file, approve, reject with a reason, history, correction | no | no | yes | no | yes, with a reason each time |
-| Create staff and pharmacist accounts, change roles, disable and enable | no | no | no | yes | yes |
-| Switch the override permission on or off for another admin | no | no | no | yes | yes |
-| Read the audit log | no | no | no | yes | yes |
-| Reports, email queue, background jobs | no | no | no | yes | yes |
+## Engineering Highlights
 
-No token gives 401. A logged-in role without the permission gives 403. Nothing is inherited: a pharmacist has no staff powers, and an admin is not a reviewer. If a pharmacist ever needs staff powers, add those permissions to that role on purpose in `backend/src/middleware/permissions.js`.
-
-Check it yourself against a running server: `npm run matrix` logs in as each role, calls every endpoint group and prints the request, the status and PASS or FAIL.
-
-Payment is a test sandbox: card `4242 4242 4242 4242`, any future expiry, any CVV succeeds. `4000 0000 0000 0002` is declined. No real money moves.
+- **Concurrency-Safe Checkout:** Atomic line-by-line stock reservation (`$gte` guard + `$inc`) with compensating rollback on partial failure, stale-total detection, and `Idempotency-Key` deduplication to prevent double orders.
+- **Strict Separation of Duties (RBAC):** Four non-inheritable roles (`customer`, `staff`, `pharmacist`, `admin`) enforced centrally in middleware (`backend/src/middleware/permissions.js`). Even admins cannot review prescriptions unless explicitly granted `prescriptions:override` by another admin, with a mandatory justification logged on every action.
+- **Tamper-Evident Audit Trail:** Append-only audit log recording actor, action, target entity, justification, and outcome across account lifecycle events, role changes, prescription decisions, override access, product edits, and order transitions.
+- **Prescription Integrity:** Magic-byte file signature validation (JPG, PNG, PDF up to 4 MB), Cloudinary signed storage with MongoDB fallback, and atomic single-use binding (`usedByOrder: null`) so one approved prescription can never be reused across multiple orders.
+- **Payment Gateway Integration:** Paymob Accept integration with `AbortSignal.timeout` protection, `crypto.timingSafeEqual` HMAC-SHA512 webhook verification, and an automatic Luhn-validated sandbox fallback when gateway keys are not configured.
+- **Automated Quality Gates:** 155 backend integration/security tests (**94.02% statements / 97.79% lines**), 13 frontend unit tests, 26 Playwright E2E browser tests, and a live permission matrix verifier (`npm run matrix`) running in GitHub Actions across Node 20 and 22.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  B[Browser<br/>React 19 SPA] -->|HTTPS /api/v1<br/>JWT + refresh cookie| V[Vercel<br/>static files + Express function]
-  V -->|Mongoose| D[(MongoDB Atlas M0<br/>13 collections)]
-  V -->|upload / signed read| C[Cloudinary<br/>prescription files]
-  V -->|create payment / webhook| P[Paymob Accept<br/>or built-in sandbox]
-  V -->|SMTP| M[Email]
-  J[Vercel Cron daily<br/>node-cron when self-hosted] -->|GET /api/v1/jobs/daily| V
+  B[Browser<br/>React 19 SPA] -->|HTTPS /api/v1<br/>JWT + HttpOnly refresh cookie| V[Vercel<br/>Static SPA + Express Serverless]
+  V -->|Mongoose 8| D[(MongoDB Atlas M0<br/>13 collections + JSON Schema)]
+  V -->|Upload / Signed Read| C[Cloudinary<br/>Prescription Files]
+  V -->|Payment Intent / HMAC Webhook| P[Paymob Accept<br/>or Built-in Sandbox]
+  V -->|SMTP / Queue| M[Nodemailer]
+  J[Vercel Cron Daily<br/>node-cron when self-hosted] -->|GET /api/v1/jobs/daily| V
 ```
 
-More detail, the ERD and the API contract are in [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md).
+### Tech Stack
 
-## Run it on your computer
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, custom client-side router with route guards, esbuild |
+| Backend | Node.js `>= 20`, Express 4, Zod, Helmet, CORS, express-rate-limit, Multer, XSS sanitizer |
+| Database | MongoDB Atlas (13 collections), Mongoose 8, JSON-schema validators, migrations & seed scripts |
+| Integrations | Cloudinary (file storage), Paymob Accept (payments + HMAC webhooks), Nodemailer (SMTP), Vercel Cron / `node-cron` |
+| Testing & CI | Jest, Supertest, mongodb-memory-server, Playwright, GitHub Actions (Node 20 & 22) |
+| Deployment | Vercel (same-origin static build + `/api/index.js` serverless function) |
+
+Detailed ERD, request lifecycles, and API contracts are documented in [docs/TECHNICAL\_REPORT.md](https://www.google.com/search?q=docs%2FTECHNICAL_REPORT.md).
+
+## Roles & Permission Matrix
+
+Nothing is inherited between roles. Missing or invalid tokens return `401`; authenticated users lacking the required permission return `403`.
+
+| Capability | `customer` | `staff` | `pharmacist` | `admin` | `admin` + override |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Shop, cart, addresses, orders, own prescriptions, cancel own order | yes | no | no | no | no |
+| Access another customer's data | no | no | no | no | no |
+| Create, edit, hide products & update stock (audited) | no | yes | no | yes | yes |
+| View orders for fulfillment (customer email hidden from staff) | no | yes | no | yes | yes |
+| Advance order status to next valid step (audited) | no | yes | no | yes (reason) | yes (reason) |
+| Dashboard | no | operational only | no | full + sales | full + sales |
+| Review prescriptions (queue, file view, approve/reject, correction) | no | no | yes | no | yes (reason) |
+| Create staff/pharmacist accounts, change roles, disable/enable | no | no | no | yes | yes |
+| Toggle `prescriptions:override` for another admin | no | no | no | yes | yes |
+| Read append-only audit log | no | no | no | yes | yes |
+| Reports, email queue, background jobs | no | no | no | yes | yes |
+
+Verify the full matrix live against any running instance:
 
 ```bash
+npm run matrix
+```
+
+## Demo Accounts & Sandbox Cards
+
+> **Public Sandbox Notice:** All accounts below are synthetic demo credentials for testing the live deployment. Payments run in sandbox mode (no real money moves). For real deployments, override default passwords via `SEED_*_PASSWORD` environment variables.
+
+| Role | Email | Password | Scope |
+|---|---|---|---|
+| `admin` | `admin@curacare.test` | `Admin@12345` | Users, roles, sales dashboard, products, orders, reports, audit log |
+| `admin` (override) | `override.admin@curacare.test` | `Override@12345` | Admin capabilities + audited `prescriptions:override` |
+| `pharmacist` | `pharmacist@curacare.test` | `Pharma@12345` | Prescription review queue and decisions only |
+| `staff` | `staff@curacare.test` | `Staff@12345` | Products, inventory, and order fulfillment |
+| `customer` | `user@curacare.test` | `User@12345` | Storefront, cart, checkout, orders, own prescriptions |
+
+**Sandbox Payment Cards:**
+- **Approved:** `4242 4242 4242 4242` (any future expiry, any CVV)
+- **Declined:** `4000 0000 0000 0002`
+
+## Security Architecture
+
+- **Authentication:** `bcrypt` (cost 12), short-lived JWT access tokens (15 min, explicit `HS256` verification), rotating refresh tokens stored in `HttpOnly`, `Secure`, `SameSite` cookies with token reuse detection, and account lockout after 5 consecutive failed logins.
+- **Live Account Enforcement:** Every authenticated request verifies `user.isActive` against the database so disabled accounts are cut off immediately.
+- **Input & Transport Hardening:** `helmet`, strict Content Security Policy headers (configured in both Express and `vercel.json`), strict CORS allowlist with credentials, strict `zod` schemas (unknown fields rejected), NoSQL operator stripping, HTML/XSS sanitization, MongoDB JSON-schema validators, and rate limiting on `/api`, `/auth/login`, and `/auth/register`.
+- **Secrets Hygiene:** Zero secrets committed; `.env` is gitignored and all required/optional variables are documented in [.env.example](https://www.google.com/search?q=.env.example).
+- **Scaling Note:** Default rate limiting uses an in-memory store suitable for single-instance/demo workloads; for high-traffic serverless deployments, swap in a shared store such as Redis (e.g., Upstash).
+
+## Running Locally
+
+**Prerequisites:** Node.js `>= 20` and npm.
+
+```bash
+git clone https://github.com/ashraflamie414-maker/shifacare.git
+cd shifacare
+
 npm install
-cp .env.example .env          # then fill JWT_ACCESS_SECRET and MONGODB_URI
-npm run dev:db                # optional: local MongoDB on port 27018 (leave it running)
-npm run migrate               # collections, validators, indexes
-npm run seed                  # demo data (does not touch the audit log)
-npm run build                 # builds the React app into frontend/dist
-npm start                     # http://localhost:5000 (site + API)
+cp .env.example .env          # fill JWT_ACCESS_SECRET and MONGODB_URI
+npm run dev:db                # optional: local MongoDB on port 27018 (leave running)
+npm run migrate               # create collections, validators, and indexes
+npm run seed                  # seed catalog and demo accounts
+npm run build                 # build React 19 SPA into frontend/dist
+npm start                     # http://localhost:5000 (frontend + API)
 ```
 
-Tests: `npm run test:coverage` for numbers, `npm test` (155 backend tests, needs internet once to fetch a MongoDB binary, or set `TEST_MONGO_URI`), `npm run test:frontend` (13 frontend unit tests) and `cd frontend && npx playwright test` (26 browser tests, after `npm run build`).
+For full production deployment steps (MongoDB Atlas + Vercel), see [docs/DEPLOYMENT\_RUNBOOK.md](https://www.google.com/search?q=docs%2FDEPLOYMENT_RUNBOOK.md).
 
-Step by step deployment for Windows: [`docs/DEPLOYMENT_RUNBOOK.md`](docs/DEPLOYMENT_RUNBOOK.md).
+## Testing & CI
 
-## Features
+Every push and pull request to `main` runs the full backend and frontend suites in GitHub Actions (`.github/workflows/ci.yml`) on Node 20 and 22.
 
-- Catalogue with server-side pagination and multi-criteria filters (search, audience, health need, budget, availability, category, sort).
-- Cart with live price and stock, checkout with address, cash on delivery or card, idempotent order creation (no double orders), stale-total detection, stock reserved atomically.
-- Prescription upload (JPG, PNG, PDF, 4 MB, file signature checked), pharmacist approve or reject with reason, one prescription for one order.
-- Order tracking with status history, cancel, in-app notifications and emails.
-- Work area per role: staff (orders, products and stock, operational numbers), pharmacist (prescription review), admin (dashboard with charts computed by MongoDB, users and roles, audit log).
-- Account menu in the header: the signed-in name (beside the icon on wide screens, inside the menu on a phone), the email, the role, a Profile page and only the links that role is allowed, and a separate Log out item that is the only way the session ends. Signed out, the header shows Log in instead. Works with the keyboard (Enter, arrow keys, Escape) and on a 375 px screen.
-- Audit log: who did what, when, to which record, why, and the result. Covers role changes, account create, disable and enable, prescription decisions and override use, admin interventions, product changes and order status changes. Append only.
-- Three advanced features: **Cloudinary uploads**, **background jobs** (email queue, daily sales report), **payment gateway integration** (Paymob Accept, sandbox fallback).
+| Suite | Command | Scope & Results |
+|---|---|---|
+| Backend API & Security | `npm test` | 155 tests passing (auth, RBAC, orders, security, external services, unit) |
+| Backend Coverage | `npm run test:coverage` | **94.02%** Statements · **82.37%** Branches · **91.30%** Functions · **97.79%** Lines |
+| Frontend Unit Tests | `npm run test:frontend` | 13 pure-logic unit tests passing |
+| Browser E2E (Playwright) | `cd frontend && npx playwright test` | 26 end-to-end browser tests passing (run after `npm run build`) |
+| Live Permission Matrix | `npm run matrix` | Live role-by-role endpoint authorization audit |
 
-## Security
+Full test evidence is archived in [docs/TEST\_REPORT.md](https://www.google.com/search?q=docs%2FTEST_REPORT.md) and [docs/coverage-output.txt](https://www.google.com/search?q=docs%2Fcoverage-output.txt).
 
-bcrypt (cost 12), JWT access token (15 min) + rotating refresh token in an HTTP-only, Secure, SameSite cookie with reuse detection, four separate roles with a permission matrix enforced in middleware on every route (401 and 403), an optional admin override permission that is off by default and audited, account lockout after 5 wrong passwords, helmet, strict CORS with credentials, rate limits, zod validation on every input (unknown fields rejected), NoSQL operator stripping, HTML stripping on all text, MongoDB schema validators, no secrets in the repository (`.env` is ignored, `.env.example` lists every setting).
+## Project Structure
 
-## Project layout
-
+```text
+api/index.js          Vercel serverless entry point wrapping the Express app
+backend/src/          Express API (routes, models, services, middleware, OpenAPI spec)
+backend/scripts/      DB migration, seed, local MongoDB runner, permission & UI proof scripts
+frontend/             React 19 SPA (esbuild) + unit and Playwright E2E test suites
+tests/                Jest + Supertest backend integration, security, and unit tests
+docs/                 Technical report, deployment runbook, screenshots, test outputs
+.github/workflows/    GitHub Actions CI pipeline
 ```
-api/index.js        Vercel serverless entry (wraps the Express app)
-backend/src         Express app: routes, models, services, middleware, OpenAPI document
-backend/scripts     migrate, seed, local database, browser proof script
-frontend/           React 19 app (esbuild)
-tests/              Jest + Supertest API tests
-docs/               technical report, runbook, screenshots, test output
-.github/workflows   CI
-```
+
+## Team
+
+| Member | Role |
+|---|---|
+| [Ashraf Khalil Lamie](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fashraflamie414-maker) | Team Lead |
+| Jonier Ayman Gerges | Contributor |
+| Nouran Hany | Contributor |
+| Mayar Mohamed | Contributor |
+| Renad Yasser | Contributor |
+| Armya Abdelshahed | Contributor |
+| Ahmed Ayman Ismail | Contributor |
+
+## License
+
+This project is licensed under the [MIT License](https://www.google.com/search?q=LICENSE).

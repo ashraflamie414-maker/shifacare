@@ -1,46 +1,45 @@
-# Shifacare frontend (React)
+# Shifacare Frontend
 
-## Run
-    npm install
-    npm run dev        # http://localhost:5173, proxies /api to http://localhost:5000
-    npm run build      # output in dist/
-    npx playwright install chromium   # once
-    npm test           # unit + end-to-end tests
+React 19 single-page application bundled with `esbuild` for the [Shifacare](https://www.google.com/search?q=..%2FREADME.md) online pharmacy platform.
 
-Build-time variables: `API_BASE` (default `/api/v1`), `WS_URL` (empty = poll every 30 s), `BACKEND_URL` (dev proxy).
+> For full project setup, live demo links, demo accounts, architecture, and deployment details, see the root [README.md](https://www.google.com/search?q=..%2FREADME.md).
 
-## Structure
-    src/api         HTTP client (token, refresh, errors)
-    src/state       AuthContext, ShopContext
-    src/router.jsx  client-side router; route guards are in App.jsx
-    src/components  reusable UI
-    src/pages       one file per screen (staff/ = dashboard and management)
-    src/utils       pure logic (validation, paging, stats), unit tested
+## Commands
 
-## Architecture
-```mermaid
-flowchart LR
-  B[Browser: React SPA] -->|HTTPS /api/v1| S[API server] --> D[(Managed database)]
-  S -.->|WebSocket, optional| B
+Run inside `frontend/`:
+
+```bash
+npm install
+npm run dev       # http://localhost:5173 (proxies /api to http://localhost:5000)
+npm run build     # production bundle -> frontend/dist/
+npm run test:unit # pure-logic unit tests (node --test)
+npm run test:e2e  # Playwright browser tests (run after npm run build)
+npm test          # unit tests + build + Playwright E2E
 ```
 
-## What the backend must provide
-| Need | Contract expected by this frontend |
-|---|---|
-| Versioning | all routes under `/api/v1` |
-| Health check | `GET /api/health` |
-| Server-side pagination | `GET /products`, `/orders`, `/staff/orders`, `/staff/products` accept `page`, `limit` and filters, return `{ items, total, page, pages }`. A plain array also works (paged in the browser). |
-| Product filters | `search`, `audience`, `need`, `availability`, `minPrice`, `maxPrice` |
-| Refresh token rotation | `POST /auth/refresh` with an HTTP-only cookie, returns `{ token, user }`; `POST /auth/logout` |
-| Real-time notifications | WebSocket: client sends `{ "type": "auth", "token" }`; any message from the server makes the client reload notifications |
-| RBAC | server middleware for roles customer, staff, pharmacist (admin optional) |
+First-time Playwright setup:
 
-Product details, favorites and the featured list read `GET /products` without parameters, so with server pagination that call should still return the products they need (or add `GET /products/:id`).
+```bash
+npx playwright install chromium
+```
+
+**Build-time variables:**
+- `API_BASE` (default: `/api/v1`)
+- `WS_URL` (optional; falls back to 30s notification polling when empty)
+- `BACKEND_URL` (local dev proxy target, default: `http://localhost:5000`)
+
+## Structure
+
+```text
+src/api/         HTTP client (access token handling, refresh rotation, normalized errors)
+src/state/       AuthContext and ShopContext
+src/router.jsx   Client-side router (role-based route guards live in App.jsx)
+src/components/  Reusable UI components (Layout, AccountMenu, ProductCard, Table, BarChart)
+src/pages/       Screen components (staff/ contains admin, staff, and pharmacist workspaces)
+src/utils/       Pure helper modules (validation, pagination, permissions, stats)
+tests/           Unit tests (tests/unit/) and Playwright E2E suite (tests/e2e/)
+```
 
 ## Deployment
-Vercel: replace `YOUR-BACKEND.example.com` in `vercel.json`. If Express serves the site instead, serve `dist/` and send `index.html` for unknown non-API paths.
 
-## Before submission
-- [ ] Live URL:
-- [ ] Test accounts (admin/staff, pharmacist, customer):
-- [ ] Commit `package-lock.json` after the first `npm install`
+Production builds are orchestrated from the repository root via `vercel.json` (`npm run build` outputs to `frontend/dist`, served on the same origin as the `/api` serverless function).
