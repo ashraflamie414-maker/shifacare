@@ -1,12 +1,12 @@
 # Shifacare
 
-[CI](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fashraflamie414-maker%2Fshifacare%2Factions%2Fworkflows%2Fci.yml)
-
-
-
-
-
-
+[[https://github.com/ashraflamie414-maker/shifacare/actions/workflows/ci.yml/badge.svg]](https://github.com/ashraflamie414-maker/shifacare/actions/workflows/ci.yml)
+[https://img.shields.io/badge/Node.js-%3E%3D20-339933?logo=node.js&logoColor=white]
+[https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black]
+[https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white]
+[https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white]
+[https://img.shields.io/badge/Deployed-Vercel-000000?logo=vercel&logoColor=white]
+[https://img.shields.io/badge/License-MIT-blue.svg]
 
 **Production-oriented full-stack online pharmacy platform** engineered with **React 19**, **Node.js + Express (`/api/v1`)**, and **MongoDB Atlas**, deployed on **Vercel**.
 
@@ -27,13 +27,13 @@ Customers browse medicines, upload prescriptions, place orders, and track delive
 
 | Storefront & Catalog | Pharmacist Prescription Review Queue |
 |---|---|
-|  |  |
+| [docs/screenshots/01-home.png] | [docs/screenshots/11-pharmacist-review-queue.png] |
 
 | Admin Analytics Dashboard | Interactive OpenAPI / Swagger Docs |
 |---|---|
-|  |  |
+| [docs/screenshots/13-admin-dashboard-charts.png] | [docs/screenshots/20-swagger-docs.png] |
 
-> A full 20-screenshot walkthrough covering desktop, mobile (`375px`), tablet (`768px`), and every role workflow is available in [docs/screenshots/](https://www.google.com/search?q=docs%2Fscreenshots%2F).
+> A full 20-screenshot walkthrough covering desktop, mobile (`375px`), tablet (`768px`), and every role workflow is available in [`docs/screenshots/`](docs/screenshots/).
 
 ## Engineering Highlights
 
@@ -67,7 +67,7 @@ flowchart LR
 | Testing & CI | Jest, Supertest, mongodb-memory-server, Playwright, GitHub Actions (Node 20 & 22) |
 | Deployment | Vercel (same-origin static build + `/api/index.js` serverless function) |
 
-Detailed ERD, request lifecycles, and API contracts are documented in [docs/TECHNICAL\_REPORT.md](https://www.google.com/search?q=docs%2FTECHNICAL_REPORT.md).
+Detailed ERD, request lifecycles, and API contracts are documented in [`docs/TECHNICAL_REPORT.md`](docs/TECHNICAL_REPORT.md).
 
 ## Roles & Permission Matrix
 
@@ -114,7 +114,7 @@ npm run matrix
 - **Authentication:** `bcrypt` (cost 12), short-lived JWT access tokens (15 min, explicit `HS256` verification), rotating refresh tokens stored in `HttpOnly`, `Secure`, `SameSite` cookies with token reuse detection, and account lockout after 5 consecutive failed logins.
 - **Live Account Enforcement:** Every authenticated request verifies `user.isActive` against the database so disabled accounts are cut off immediately.
 - **Input & Transport Hardening:** `helmet`, strict Content Security Policy headers (configured in both Express and `vercel.json`), strict CORS allowlist with credentials, strict `zod` schemas (unknown fields rejected), NoSQL operator stripping, HTML/XSS sanitization, MongoDB JSON-schema validators, and rate limiting on `/api`, `/auth/login`, and `/auth/register`.
-- **Secrets Hygiene:** Zero secrets committed; `.env` is gitignored and all required/optional variables are documented in [.env.example](https://www.google.com/search?q=.env.example).
+- **Secrets Hygiene:** Zero secrets committed; `.env` is gitignored and all required/optional variables are documented in [`.env.example`](.env.example).
 - **Scaling Note:** Default rate limiting uses an in-memory store suitable for single-instance/demo workloads; for high-traffic serverless deployments, swap in a shared store such as Redis (e.g., Upstash).
 
 ## Running Locally
@@ -122,7 +122,7 @@ npm run matrix
 **Prerequisites:** Node.js `>= 20` and npm.
 
 ```bash
-git clone https://github.com/ashraflamie414-maker/shifacare.git
+git clone [https://github.com/ashraflamie414-maker/shifacare.git](https://github.com/ashraflamie414-maker/shifacare.git)
 cd shifacare
 
 npm install
@@ -134,7 +134,7 @@ npm run build                 # build React 19 SPA into frontend/dist
 npm start                     # http://localhost:5000 (frontend + API)
 ```
 
-For full production deployment steps (MongoDB Atlas + Vercel), see [docs/DEPLOYMENT\_RUNBOOK.md](https://www.google.com/search?q=docs%2FDEPLOYMENT_RUNBOOK.md).
+For full production deployment steps (MongoDB Atlas + Vercel), see [`docs/DEPLOYMENT_RUNBOOK.md`](docs/DEPLOYMENT_RUNBOOK.md).
 
 ## Testing & CI
 
@@ -148,7 +148,7 @@ Every push and pull request to `main` runs the full backend and frontend suites 
 | Browser E2E (Playwright) | `cd frontend && npx playwright test` | 26 end-to-end browser tests passing (run after `npm run build`) |
 | Live Permission Matrix | `npm run matrix` | Live role-by-role endpoint authorization audit |
 
-Full test evidence is archived in [docs/TEST\_REPORT.md](https://www.google.com/search?q=docs%2FTEST_REPORT.md) and [docs/coverage-output.txt](https://www.google.com/search?q=docs%2Fcoverage-output.txt).
+Full test evidence is archived in [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) and [`docs/coverage-output.txt`](docs/coverage-output.txt).
 
 ## Project Structure
 
@@ -156,7 +156,7 @@ Full test evidence is archived in [docs/TEST\_REPORT.md](https://www.google.com/
 api/index.js          Vercel serverless entry point wrapping the Express app
 backend/src/          Express API (routes, models, services, middleware, OpenAPI spec)
 backend/scripts/      DB migration, seed, local MongoDB runner, permission & UI proof scripts
-frontend/             React 19 SPA (esbuild) + unit and Playwright E2E test suites
+frontend/             React 19 SPA (esbuild) + unit and Playwright E2E tests
 tests/                Jest + Supertest backend integration, security, and unit tests
 docs/                 Technical report, deployment runbook, screenshots, test outputs
 .github/workflows/    GitHub Actions CI pipeline
@@ -166,7 +166,7 @@ docs/                 Technical report, deployment runbook, screenshots, test ou
 
 | Member | Role |
 |---|---|
-| [Ashraf Khalil Lamie](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fashraflamie414-maker) | Team Lead |
+| [Ashraf Khalil Lamie](https://github.com/ashraflamie414-maker) | Team Lead |
 | Jonier Ayman Gerges | Contributor |
 | Nouran Hany | Contributor |
 | Mayar Mohamed | Contributor |
@@ -176,4 +176,4 @@ docs/                 Technical report, deployment runbook, screenshots, test ou
 
 ## License
 
-This project is licensed under the [MIT License](https://www.google.com/search?q=LICENSE).
+This project is licensed under the [MIT License](LICENSE).
